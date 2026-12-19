@@ -1,101 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swift Dispatch & Courier LLC</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17243a}
-header{background:#102849;color:white;padding:25px 7%}
-header h1{margin:0;font-size:25px}
-header p{color:#c7d7e9}
-nav{background:#fff;padding:18px 7%;box-shadow:0 2px 8px #ddd}
-nav a{margin-right:20px;color:#102849;text-decoration:none;font-weight:bold}
-.hero{background:#102849;color:white;text-align:center;padding:65px 20px}
-.hero h2{font-size:34px;margin-bottom:12px}
-.hero p{color:#d5e0ed}
-.tracker{background:white;max-width:650px;margin:-25px auto 35px;padding:30px;border-radius:12px;box-shadow:0 5px 25px #0001}
-input{width:100%;padding:16px;border:1px solid #ccd4df;border-radius:6px;margin:12px 0;font-size:16px}
-button{background:#e5a72c;color:#14243b;border:0;padding:15px 25px;border-radius:6px;font-weight:bold;cursor:pointer;width:100%}
-#result{margin-top:22px;line-height:1.8}
-.section{padding:30px 7%;text-align:center}
-.cards{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
-.card{background:white;padding:25px;border-radius:10px;flex:1;min-width:180px}
-footer{background:#102849;color:white;text-align:center;padding:25px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swift Dispatch & Courier LLC | Track Shipment</title>
+  <meta name="description" content="Track your domestic and international shipments with Swift Dispatch & Courier LLC.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="header">
+    <div class="brand">SWIFT <span>DISPATCH</span></div>
+    <p>Swift Dispatch & Courier LLC</p>
+  </header>
 
-<header>
-<h1>SWIFT DISPATCH & COURIER LLC</h1>
-<p>Reliable Domestic and International Delivery</p>
-</header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">DOMESTIC & INTERNATIONAL DELIVERY</p>
+      <h1>Your shipment.<br>Tracked with confidence.</h1>
+      <p>Enter your tracking number to check your shipment information.</p>
 
-<nav>
-<a href="#">Home</a>
-<a href="#tracking">Track Shipment</a>
-<a href="#services">Services</a>
-<a href="#contact">Contact</a>
-</nav>
+      <form id="tracking-form">
+        <label for="tracking-number">Tracking number</label>
+        <div class="tracking-input">
+          <input
+            id="tracking-number"
+            type="text"
+            placeholder="Enter your tracking number"
+            required
+          >
+          <button type="submit">Track shipment</button>
+        </div>
+      </form>
 
-<section class="hero">
-<h2>Track Your Shipment</h2>
-<p>Fast, secure and reliable delivery worldwide.</p>
-</section>
+      <div id="tracking-result" aria-live="polite"></div>
+    </section>
 
-<div class="tracker" id="tracking">
-<h2>Shipment Tracking</h2>
-<p>Enter your tracking number below.</p>
-<input id="trackingNumber" placeholder="Enter tracking number">
-<button onclick="trackPackage()">TRACK SHIPMENT</button>
-<div id="result"></div>
-</div>
+    <section class="services">
+      <h2>Our delivery services</h2>
+      <div class="service-grid">
+        <article>
+          <h3>Domestic delivery</h3>
+          <p>Shipment services within the United States.</p>
+        </article>
+        <article>
+          <h3>International delivery</h3>
+          <p>Shipping support for international destinations.</p>
+        </article>
+        <article>
+          <h3>Shipment tracking</h3>
+          <p>Check available shipment status and tracking updates.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
-<section class="section" id="services">
-<h2>Our Services</h2>
-<div class="cards">
-<div class="card"><h3>Domestic Shipping</h3><p>Reliable deliveries across the United States.</p></div>
-<div class="card"><h3>International Shipping</h3><p>Worldwide parcel delivery services.</p></div>
-<div class="card"><h3>Express Delivery</h3><p>Fast and dependable shipping options.</p></div>
-</div>
-</section>
+  <footer>
+    <p>Swift Dispatch & Courier LLC</p>
+    <p>Professional shipping and delivery services</p>
+    <small>Shipment information is subject to confirmation.</small>
+  </footer>
 
-<section class="section" id="contact">
-<h2>Contact Us</h2>
-<p>Swift Dispatch & Courier LLC</p>
-<p>Customer Support: Contact details to be added</p>
-</section>
-
-<footer>
-<p>© 2026 Swift Dispatch & Courier LLC</p>
-<p>All Rights Reserved</p>
-</footer>
-
-<script>
-function trackPackage(){
-const number=document.getElementById("trackingNumber").value.trim();
-const result=document.getElementById("result");
-
-if(!number){
-result.innerHTML="Please enter a tracking number.";
-return;
-}
-
-if(number.toUpperCase()==="SWIFT12345"){
-result.innerHTML=`
-<h3>Shipment Found</h3>
-<p><b>Tracking Number:</b> SWIFT12345</p>
-<p><b>Status:</b> In Transit</p>
-<p><b>Origin:</b> New York, USA</p>
-<p><b>Destination:</b> Los Angeles, USA</p>
-<p><b>Estimated Delivery:</b> Sample data only</p>
-<p>This is a demonstration shipment.</p>`;
-}else{
-result.innerHTML="Tracking number not found. Please check and try again.";
-}
-}
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
