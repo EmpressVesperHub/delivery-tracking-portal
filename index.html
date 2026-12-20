@@ -1,66 +1,667 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swift Dispatch & Courier LLC | Track Shipment</title>
-  <meta name="description" content="Track your domestic and international shipments with Swift Dispatch & Courier LLC.">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swift Dispatch & Courier LLC – Live Tracking</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --card: #161616;
+      --border: #2a2a2a;
+      --text: #ffffff;
+      --muted: #a0a0a0;
+      --accent: #f97316;
+      --success: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .search-box label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .company {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .badge.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .tracking-number {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--success);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    /* CSS Grid for info tables */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px 16px;
+      font-size: 0.95rem;
+    }
+
+    .info-grid .label {
+      color: var(--muted);
+    }
+
+    .info-grid .value {
+      word-break: break-word;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      padding-bottom: 22px;
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-number {
+      width: 28px;
+      height: 28px;
+      background: #222;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .timeline-item.active .timeline-number {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .timeline-item.completed .timeline-number {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 28px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item.completed:not(:last-child)::before {
+      background: var(--success);
+    }
+
+    .timeline-content h4 {
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .timeline-content p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .notice {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 16px 0 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error {
+      color: #ef4444;
+      text-align: center;
+      padding: 16px;
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 12px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 540px) {
+      body { padding: 12px; }
+      header h1 { font-size: 1.3rem; }
+      .tracking-number { font-size: 1.25rem; }
+      .input-group { grid-template-columns: 1fr; }
+      button { padding: 13px; }
+      .info-grid { grid-template-columns: 1fr; gap: 4px 0; }
+      .info-grid .label { margin-top: 8px; }
+      .info-grid .label:first-child { margin-top: 0; }
+    }
+  </style>
 </head>
 <body>
-  <header class="header">
-    <div class="brand">SWIFT <span>DISPATCH</span></div>
-    <p>Swift Dispatch & Courier LLC</p>
-  </header>
+  <div class="container">
+    <header>
+      <h1>Swift Dispatch & Courier LLC</h1>
+      <p>Live shipment tracking</p>
+    </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">DOMESTIC & INTERNATIONAL DELIVERY</p>
-      <h1>Your shipment.<br>Tracked with confidence.</h1>
-      <p>Enter your tracking number to check your shipment information.</p>
-
-      <form id="tracking-form">
-        <label for="tracking-number">Tracking number</label>
-        <div class="tracking-input">
-          <input
-            id="tracking-number"
-            type="text"
-            placeholder="Enter your tracking number"
-            required
-          >
-          <button type="submit">Track shipment</button>
-        </div>
-      </form>
-
-      <div id="tracking-result" aria-live="polite"></div>
-    </section>
-
-    <section class="services">
-      <h2>Our delivery services</h2>
-      <div class="service-grid">
-        <article>
-          <h3>Domestic delivery</h3>
-          <p>Shipment services within the United States.</p>
-        </article>
-        <article>
-          <h3>International delivery</h3>
-          <p>Shipping support for international destinations.</p>
-        </article>
-        <article>
-          <h3>Shipment tracking</h3>
-          <p>Check available shipment status and tracking updates.</p>
-        </article>
+    <div class="search-box">
+      <label>Enter tracking number</label>
+      <div class="input-group">
+        <input type="text" id="trackingInput" placeholder="e.g. SWD-20260790231" value="SWD-20260790231" />
+        <button id="trackBtn" onclick="trackShipment()">Track</button>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    <p>Swift Dispatch & Courier LLC</p>
-    <p>Professional shipping and delivery services</p>
-    <small>Shipment information is subject to confirmation.</small>
-  </footer>
+    <div id="errorMsg" class="error hidden"></div>
+    <div id="loading" class="loading hidden">Connecting to live tracking...</div>
 
-  <script src="script.js"></script>
+    <div id="result" class="hidden">
+      <!-- Header Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="company">Swift Dispatch & Courier LLC</div>
+          <div class="badge" id="statusBadge">Pending</div>
+        </div>
+        <div class="subtitle">CUSTOMER SHIPMENT RECORD</div>
+        <div class="tracking-number" id="displayTracking">SWD-20260790231</div>
+        <button class="copy-btn" onclick="copyTracking()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy tracking number
+        </button>
+        <div class="live-indicator" id="liveIndicator">
+          <div class="live-dot"></div>
+          <span id="liveText">Connecting...</span>
+        </div>
+      </div>
+
+      <!-- Recipient -->
+      <div class="card">
+        <h3>Recipient details</h3>
+        <div class="info-grid" id="recipientGrid"></div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="card">
+        <h3>Delivery information</h3>
+        <div class="info-grid" id="deliveryGrid"></div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="card">
+        <h3>Tracking history</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <div class="notice">
+        Test deployment record. This does not represent a confirmed physical shipment.<br>
+        Live updates are powered by simulated WebSocket connection.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Original data from your photos =====
+    const baseData = {
+      trackingNumber: "SWD-20260790231",
+      status: "Pending",
+      recipient: {
+        "Recipient": "Cindy McAunlty",
+        "Delivery address": "501 W Broadway",
+        "City": "Newton",
+        "State": "Kansas",
+        "ZIP code": "67114",
+        "Country": "United States"
+      },
+      delivery: {
+        "Courier": "Swift Dispatch & Courier LLC",
+        "Shipment type": "Standard delivery",
+        "Service": "Domestic",
+        "Origin": "Pending confirmation",
+        "Destination": "Newton, Kansas",
+        "Tracking status": "Pending",
+        "Estimated delivery": "Awaiting dispatch confirmation",
+        "Carrier reference": "Not assigned"
+      },
+      history: [
+        { title: "Shipment record created", desc: "Awaiting dispatch confirmation", status: "completed" },
+        { title: "Package received", desc: "Not yet confirmed", status: "pending" },
+        { title: "In transit", desc: "Awaiting carrier scan", status: "pending" },
+        { title: "Out for delivery", desc: "Awaiting carrier scan", status: "pending" },
+        { title: "Delivered", desc: "Awaiting delivery confirmation", status: "pending" }
+      ]
+    };
+
+    // ===== Mock WebSocket (simulates real WebSocket) =====
+    class MockWebSocket {
+      constructor(url) {
+        this.url = url;
+        this.readyState = 0; // CONNECTING
+        this.onopen = null;
+        this.onmessage = null;
+        this.onclose = null;
+        this.onerror = null;
+
+        // Simulate connection
+        setTimeout(() => {
+          this.readyState = 1; // OPEN
+          if (this.onopen) this.onopen({ type: "open" });
+          this.startSimulation();
+        }, 600);
+      }
+
+      startSimulation() {
+        const updates = [
+          {
+            delay: 7000,
+            data: {
+              status: "In Transit",
+              historyIndex: 1,
+              historyDesc: "Package scanned at origin facility",
+              nextActive: 2,
+              origin: "Origin facility – confirmed",
+              eta: "2–4 business days"
+            }
+          },
+          {
+            delay: 7000,
+            data: {
+              status: "Out for Delivery",
+              historyIndex: 2,
+              historyDesc: "Departed origin facility",
+              nextActive: 3,
+              eta: "Today"
+            }
+          },
+          {
+            delay: 7000,
+            data: {
+              status: "Out for Delivery",
+              historyIndex: 3,
+              historyDesc: "Out for delivery in Newton, KS",
+              nextActive: 4
+            }
+          },
+          {
+            delay: 7000,
+            data: {
+              status: "Delivered",
+              historyIndex: 4,
+              historyDesc: "Delivered – signed by recipient",
+              nextActive: null,
+              eta: "Delivered"
+            }
+          }
+        ];
+
+        let totalDelay = 0;
+        updates.forEach((upd) => {
+          totalDelay += upd.delay;
+          setTimeout(() => {
+            if (this.readyState === 1 && this.onmessage) {
+              this.onmessage({ data: JSON.stringify(upd.data) });
+            }
+          }, totalDelay);
+        });
+      }
+
+      close() {
+        this.readyState = 3; // CLOSED
+        if (this.onclose) this.onclose({ type: "close" });
+      }
+
+      send() {} // not needed for this demo
+    }
+
+    // ===== State =====
+    let currentShipment = null;
+    let socket = null;
+
+    // ===== Main Track Function =====
+    async function trackShipment() {
+      const inputEl = document.getElementById("trackingInput");
+      const trackBtn = document.getElementById("trackBtn");
+      const errorMsg = document.getElementById("errorMsg");
+      const loading = document.getElementById("loading");
+      const result = document.getElementById("result");
+      const liveText = document.getElementById("liveText");
+
+      const trackingNumber = inputEl.value.trim().toUpperCase();
+
+      // Reset UI
+      if (socket) socket.close();
+      errorMsg.classList.add("hidden");
+      result.classList.add("hidden");
+      loading.classList.remove("hidden");
+      trackBtn.disabled = true;
+
+      try {
+        // Simulate fetch delay
+        await new Promise(r => setTimeout(r, 700));
+
+        if (trackingNumber !== "SWD-20260790231") {
+          throw new Error("Tracking number not found. Please check and try again.");
+        }
+
+        // Deep copy base data
+        currentShipment = JSON.parse(JSON.stringify(baseData));
+
+        renderAll(currentShipment);
+        result.classList.remove("hidden");
+        liveText.textContent = "Connecting to live feed...";
+
+        // Open mock WebSocket
+        socket = new MockWebSocket("wss://tracking.swift-dispatch.demo/live");
+
+        socket.onopen = () => {
+          liveText.textContent = "Live updates active";
+        };
+
+        socket.onmessage = (event) => {
+          const update = JSON.parse(event.data);
+          applyLiveUpdate(update);
+        };
+
+        socket.onclose = () => {
+          liveText.textContent = "Connection closed";
+        };
+
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorMsg.classList.remove("hidden");
+      } finally {
+        loading.classList.add("hidden");
+        trackBtn.disabled = false;
+      }
+    }
+
+    // ===== Apply live update from WebSocket =====
+    function applyLiveUpdate(update) {
+      if (!currentShipment) return;
+
+      currentShipment.status = update.status;
+      currentShipment.delivery["Tracking status"] = update.status;
+
+      if (update.origin) {
+        currentShipment.delivery["Origin"] = update.origin;
+      }
+      if (update.eta) {
+        currentShipment.delivery["Estimated delivery"] = update.eta;
+      }
+
+      // Update history
+      if (typeof update.historyIndex === "number") {
+        currentShipment.history[update.historyIndex].status = "completed";
+        currentShipment.history[update.historyIndex].desc = update.historyDesc;
+      }
+      if (typeof update.nextActive === "number") {
+        currentShipment.history[update.nextActive].status = "active";
+      }
+
+      // Re-render
+      renderAll(currentShipment);
+
+      // Final status
+      const badge = document.getElementById("statusBadge");
+      if (badge) {
+        badge.textContent = currentShipment.status;
+        if (currentShipment.status === "Delivered") {
+          badge.classList.add("success");
+        }
+      }
+    }
+
+    // ===== Safe Render Functions =====
+    function renderAll(data) {
+      // Tracking number & status
+      const displayTracking = document.getElementById("displayTracking");
+      const statusBadge = document.getElementById("statusBadge");
+      if (displayTracking) displayTracking.textContent = data.trackingNumber;
+      if (statusBadge) {
+        statusBadge.textContent = data.status;
+        statusBadge.className = "badge" + (data.status === "Delivered" ? " success" : "");
+      }
+
+      // Recipient Grid
+      const recipientGrid = document.getElementById("recipientGrid");
+      if (recipientGrid) {
+        recipientGrid.innerHTML = "";
+        for (const [key, value] of Object.entries(data.recipient)) {
+          recipientGrid.innerHTML += `
+            <div class="label">${key}</div>
+            <div class="value">${value}</div>`;
+        }
+      }
+
+      // Delivery Grid
+      const deliveryGrid = document.getElementById("deliveryGrid");
+      if (deliveryGrid) {
+        deliveryGrid.innerHTML = "";
+        for (const [key, value] of Object.entries(data.delivery)) {
+          deliveryGrid.innerHTML += `
+            <div class="label">${key}</div>
+            <div class="value">${value}</div>`;
+        }
+      }
+
+      // Timeline
+      const timeline = document.getElementById("timeline");
+      if (timeline) {
+        timeline.innerHTML = "";
+        data.history.forEach((item, index) => {
+          let cls = item.status === "completed" ? "completed" :
+                    item.status === "active" ? "active" : "";
+          timeline.innerHTML += `
+            <div class="timeline-item ${cls}">
+              <div class="timeline-number">${index + 1}</div>
+              <div class="timeline-content">
+                <h4>${item.title}</h4>
+                <p>${item.desc}</p>
+              </div>
+            </div>`;
+        });
+      }
+    }
+
+    function copyTracking() {
+      const el = document.getElementById("displayTracking");
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        if (btn) {
+          const original = btn.innerHTML;
+          btn.innerHTML = "✓ Copied!";
+          setTimeout(() => { btn.innerHTML = original; }, 2000);
+        }
+      });
+    }
+
+    // Auto-start
+    window.addEventListener("load", () => {
+      trackShipment();
+    });
+  </script>
 </body>
 </html>
